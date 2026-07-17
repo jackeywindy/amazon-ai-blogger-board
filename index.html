@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊AI应用博主榜 · 人工精选 · 纯公益</title>
+<meta name="description" content="亚马逊AI应用博主榜——人工精选、纯公益的亚马逊AI应用博主发现榜单，覆盖公众号/小红书/视频号/抖音/GitHub。透明收录、无付费排名，帮跨境卖家绕开卖课党，直达懂行的博主。">
+<meta property="og:title" content="亚马逊AI应用博主榜 · 人工精选 · 纯公益">
+<meta property="og:description" content="人工核验的亚马逊AI应用博主榜单。透明收录、无付费排名——跨境卖家找博主的第一站。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='52' font-size='58' font-weight='700' text-anchor='middle' dominant-baseline='central' fill='white' font-family='system-ui'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --primary:#4f46e5; --primary-d:#4338ca; --bg:#f6f7fb; --surface:#fff;
+    --ink:#0f172a; --muted:#64748b; --line:#e6e8ef; --soft:#eef1f8;
+    --green:#16a34a; --green-bg:#dcfce7; --amber:#b45309; --amber-bg:#fef3c7;
+    --slate:#475569; --slate-bg:#e2e8f0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .preline{white-space:pre-line}
+
+  header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .head-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#4f46e5);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+  .brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:-2px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:12px;padding:5px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .b-pub{background:var(--green-bg);color:var(--green)}
+  .b-link{background:var(--soft);color:var(--primary);cursor:pointer;border:none}
+  .b-link:hover{background:#e0e5f5}
+
+  .intro{padding:30px 0 8px}
+  .intro h1{font-size:26px;margin:0 0 8px;letter-spacing:-.5px}
+  .intro p{color:var(--muted);margin:0;font-size:14.5px;max-width:680px}
+  .stats{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}
+  .stat b{font-size:20px;display:block}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  .filters{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;margin:20px 0;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .fgroup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fgroup label{font-size:12px;color:var(--muted);font-weight:600}
+  select{font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:500;transition:.15s}
+  .chip:hover{border-color:var(--primary);color:var(--primary)}
+  .chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .count{margin-left:auto;font-size:13px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:60px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+    display:flex;flex-direction:column;gap:12px;transition:.18s}
+  .card:hover{box-shadow:0 8px 24px rgba(15,23,42,.08);transform:translateY(-2px);border-color:#d4d8e6}
+  .c-top{display:flex;gap:12px;align-items:flex-start}
+  .avatar{width:50px;height:50px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:20px}
+  .c-name{font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .st{font-size:10.5px;padding:2px 7px;border-radius:6px;font-weight:700}
+  .st-rec{background:var(--green-bg);color:var(--green)}
+  .st-cand{background:var(--amber-bg);color:var(--amber)}
+  .st-watch{background:var(--slate-bg);color:var(--slate)}
+  .c-tag{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .cats{display:flex;gap:6px;flex-wrap:wrap}
+  .cat{font-size:11.5px;padding:3px 9px;border-radius:6px;background:var(--soft);color:var(--primary);font-weight:600}
+  .c-reason{font-size:13px;color:#334155;background:#fafbfe;border-left:3px solid var(--primary);padding:8px 10px;border-radius:0 8px 8px 0}
+  .c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .plats{display:flex;gap:5px;flex-wrap:wrap}
+  .p{font-size:11px;padding:3px 7px;border-radius:5px;background:#f1f3f9;color:var(--slate);font-weight:600}
+  .p a{color:inherit}
+  .course{font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700}
+  .c-no{background:var(--green-bg);color:var(--green)}
+  .c-yes{background:var(--amber-bg);color:var(--amber)}
+  .c-unk{background:var(--slate-bg);color:var(--slate)}
+  .detail-btn{font-size:13px;font-weight:600;color:var(--primary);background:none;border:none;cursor:pointer;padding:4px 0}
+  .detail-btn:hover{text-decoration:underline}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
+
+  footer{border-top:1px solid var(--line);background:var(--surface);padding:26px 0;font-size:13px;color:var(--muted)}
+  footer .cols{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+  footer b{color:var(--ink);display:block;margin-bottom:6px}
+  footer a.link{color:var(--primary);cursor:pointer}
+  footer a.link:hover{text-decoration:underline}
+
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:50;display:none;align-items:flex-start;
+    justify-content:center;padding:30px 16px;overflow-y:auto}
+  .overlay.show{display:flex}
+  .modal{background:#fff;border-radius:18px;max-width:680px;width:100%;overflow:hidden;animation:pop .2s ease}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+  .m-head{padding:22px 24px;display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--line)}
+  .m-head .avatar{width:58px;height:58px;font-size:24px}
+  .m-title{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .m-pos{color:var(--muted);font-size:13.5px;margin-top:4px}
+  .m-x{margin-left:auto;background:none;border:none;font-size:24px;color:var(--muted);cursor:pointer;line-height:1;padding:0 4px}
+  .m-x:hover{color:var(--ink)}
+  .m-body{padding:20px 24px 26px;display:flex;flex-direction:column;gap:18px}
+  .m-sec h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--primary);font-weight:700}
+  .m-sec p{margin:0;font-size:14px;color:#334155}
+  .m-plats{display:flex;flex-direction:column;gap:7px}
+  .m-plats .row{display:flex;gap:8px;font-size:13.5px;align-items:baseline}
+  .m-plats .row b{width:74px;color:var(--muted);font-weight:600;flex-shrink:0}
+  .m-plats a{color:var(--primary)}
+  .m-plats a:hover{text-decoration:underline}
+  .pill{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:700}
+  .verdict{background:#fafbfe;border:1px solid var(--line);border-left:3px solid var(--green);padding:12px 14px;border-radius:0 10px 10px 0;font-size:13.5px}
+  .warn{background:#fffbeb;border-left-color:var(--amber);color:#78350f}
+
+  @media(max-width:600px){
+    .intro h1{font-size:22px}
+    .head-row{flex-wrap:wrap}
+    .count{width:100%}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap head-row">
+    <div class="brand">
+      <div class="logo">🅰️</div>
+      <div>亚马逊AI应用博主榜
+        <small>人工精选 · 跨境卖家找博主的第一站</small>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge b-pub">🌿 纯公益 · 无付费排名</span>
+      <button class="badge b-link" id="btn-criteria">📋 收录标准</button>
+      <button class="badge b-link" id="btn-about">关于</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <h1>找靠谱的「亚马逊 AI 应用」博主，不用再翻四个平台</h1>
+    <p>我们把散落在公众号、小红书、视频号、抖音、GitHub 的亚马逊 AI 应用博主，按「有没有实操、有没有卖家背景、有没有卖课」人工核验后聚合在这里。透明收录、不接受付费排名——帮你绕开卖课党，直达真正懂行的人。</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-n">5</b><span>精选博主</span></div>
+      <div class="stat"><b>4+</b><span>平台覆盖</span></div>
+      <div class="stat"><b>100%</b><span>人工核验</span></div>
+      <div class="stat"><b>¥0</b><span>无付费排名</span></div>
+    </div>
+  </section>
+
+  <div class="filters">
+    <div class="fgroup">
+      <label>平台</label>
+      <select id="f-plat">
+        <option value="">全部平台</option>
+        <option value="wechat">公众号</option>
+        <option value="douyin">抖音</option>
+        <option value="xhs">小红书</option>
+        <option value="weibo">微博</option>
+        <option value="github">GitHub</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label>方向</label>
+      <div class="chips" id="cat-chips"></div>
+    </div>
+    <div class="fgroup">
+      <label>卖课</label>
+      <select id="f-course">
+        <option value="">不限</option>
+        <option value="no">无卖课（最干净）</option>
+        <option value="yes">有卖课（透明）</option>
+      </select>
+    </div>
+    <div class="fgroup">
+      <label>排序</label>
+      <select id="f-sort">
+        <option value="rec">推荐度</option>
+        <option value="fan">粉丝量</option>
+      </select>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <b>亚马逊AI应用博主榜</b>
+      纯公益项目 · 收录标准公开透明 · 拒绝付费排名<br>
+      数据人工核验，更新于 2026-07-17
+    </div>
+    <div>
+      <b>承诺</b>
+      <a class="link" id="f-criteria">查看收录标准</a> ·
+      <a class="link" id="f-about">关于与公益声明</a><br>
+      博主下架 / 纠错申诉：<a class="link" id="f-appeal">点此提交</a>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+// XSS-safe DOM helper: strings become text nodes (never parsed as HTML)
+function h(tag, attrs, kids){
+  const e=document.createElement(tag);
+  if(attrs) for(const k in attrs){
+    const v=attrs[k];
+    if(k==='class') e.className=v;
+    else if(k==='style') e.setAttribute('style',v);
+    else e.setAttribute(k,v);
+  }
+  (Array.isArray(kids)?kids:[kids]).forEach(k=>{
+    if(k==null||k===false) return;
+    e.appendChild(typeof k==='string'||typeof k==='number'?document.createTextNode(String(k)):k);
+  });
+  return e;
+}
+function txt(s){return document.createTextNode(s);}
+
+const CATS=['AI Agent','技术实战','卖家实操','选品/Listing','内容营销'];
+const PLAT_LABEL={wechat:'公众号',douyin:'抖音',xhs:'小红书',weibo:'微博',github:'GitHub'};
+const STATUS={rec:['st-rec','强烈推荐'],cand:['st-cand','候选'],watch:['st-watch','观察池']};
+const COURSE={no:['c-no','无卖课','#dcfce7','#16a34a'],yes:['c-yes','有卖课','#fef3c7','#b45309'],unk:['c-unk','卖课未明','#e2e8f0','#475569']};
+
+let activeCat='';
+const $=id=>document.getElementById(id);
+
+function pill(cls,bg,col,label){
+  return h('span',{class:'pill '+cls,style:'background:'+bg+';color:'+col},[txt(label)]);
+}
+
+function renderCats(){
+  const el=$('cat-chips'); el.textContent='';
+  ['全部',...CATS].forEach(c=>{
+    const isActive=(c==='全部'&&!activeCat)||(c===activeCat);
+    const b=h('button',{class:'chip'+(isActive?' active':'')},[txt(c)]);
+    b.addEventListener('click',()=>{activeCat=(c==='全部'?'':c);renderCats();render();});
+    el.appendChild(b);
+  });
+}
+
+function getFiltered(){
+  const plat=$('f-plat').value, course=$('f-course').value, sort=$('f-sort').value;
+  let list=BLOGGERS.filter(b=>{
+    if(plat && !b.platforms[plat]) return false;
+    if(activeCat && !b.cats.includes(activeCat)) return false;
+    if(course && b.hasCourse!==course) return false;
+    return true;
+  });
+  list.sort((a,b)=>sort==='fan'?b.fan-a.fan:b.recommend-a.recommend);
+  return list;
+}
+
+function buildCard(b){
+  const [sc,stx]=STATUS[b.status];
+  const [cc,ctx]=COURSE[b.hasCourse];
+  const headLeft=h('div',{style:'flex:1;min-width:0'},[
+    h('div',{class:'c-name'},[txt(b.name+' '),h('span',{class:'st '+sc},[txt(stx)])]),
+    h('div',{class:'c-tag'},[txt(b.tagline)])
+  ]);
+  const top=h('div',{class:'c-top'},[
+    h('div',{class:'avatar',style:'background:'+b.color},[txt(b.letter)]),
+    headLeft
+  ]);
+  const cats=h('div',{class:'cats'},b.cats.map(c=>h('span',{class:'cat'},[txt(c)])));
+  const reason=h('div',{class:'c-reason'},[txt(b.reason.length>62?b.reason.slice(0,62)+'…':b.reason)]);
+  const plats=h('div',{class:'plats'},Object.keys(b.platforms).map(k=>{
+    const info=b.platforms[k];
+    if(info[1]){
+      const a=h('a',{href:info[1],target:'_blank',rel:'noopener'},[txt(PLAT_LABEL[k])]);
+      return h('span',{class:'p'},[a]);
+    }
+    return h('span',{class:'p'},[txt(PLAT_LABEL[k])]);
+  }));
+  const btn=h('button',{class:'detail-btn'},[txt('查看详情 →')]);
+  btn.addEventListener('click',()=>openDetail(b.name));
+  const foot=h('div',{class:'c-foot'},[
+    h('span',{class:'course '+cc},[txt(ctx)]),
+    btn
+  ]);
+  return h('div',{class:'card'},[top,cats,reason,plats,foot]);
+}
+
+function render(){
+  const list=getFiltered();
+  $('count').textContent='共 '+list.length+' 位';
+  $('stat-n').textContent=BLOGGERS.length;
+  const grid=$('grid'); grid.textContent='';
+  if(!list.length){grid.appendChild(h('div',{class:'empty'},[txt('没有匹配的博主，试试调整筛选条件。')]));return;}
+  list.forEach(b=>grid.appendChild(buildCard(b)));
+}
+
+function openDetail(name){
+  const b=BLOGGERS.find(x=>x.name===name); if(!b) return;
+  const [sc,stx]=STATUS[b.status], C=COURSE[b.hasCourse];
+  const m=$('modal'); m.textContent='';
+  const closeBtn=h('button',{class:'m-x'},[txt('×')]); closeBtn.addEventListener('click',closeAll);
+  const pills=h('div',{style:'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap'},[
+    pill('',C[2],C[3],C[1]),
+    pill('','#eef1f8','#4f46e5','推荐度 '+b.recommend),
+    pill('','#f1f3f9','#475569',b.fanText)
+  ]);
+  const head=h('div',{class:'m-head'},[
+    h('div',{class:'avatar',style:'background:'+b.color},[txt(b.letter)]),
+    h('div',{style:'flex:1;min-width:0'},[
+      h('div',{class:'m-title'},[txt(b.name+' '),h('span',{class:'st '+sc},[txt(stx)])]),
+      h('div',{class:'m-pos'},[txt(b.tagline)]),
+      pills
+    ]),
+    closeBtn
+  ]);
+  const platsRows=Object.keys(b.platforms).map(k=>{
+    const info=b.platforms[k];
+    let val;
+    if(info[1]){
+      val=h('a',{href:info[1],target:'_blank',rel:'noopener'},[txt(info[0]||PLAT_LABEL[k])]);
+    }else{ val=txt(info[0]||'—'); }
+    return h('div',{class:'row'},[h('b',{},[txt(PLAT_LABEL[k])]),h('span',{},[val])]);
+  });
+  const body=h('div',{class:'m-body'},[
+    h('div',{class:'m-sec'},[h('h4',{},[txt('平台入口')]),h('div',{class:'m-plats'},platsRows)]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('是否卖课')]),h('p',{},[txt(b.courseNote)])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('卖家背景')]),h('p',{class:'preline'},[txt(b.bg)])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('擅长 AI 场景')]),h('p',{class:'preline'},[txt(b.scenes)])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('收录理由')]),h('p',{},[txt(b.reason)])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('待核提示')]),h('div',{class:'verdict warn preline'},[txt(b.warn)])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('一句话点评')]),h('div',{class:'verdict'},[txt(b.verdict)])])
+  ]);
+  m.appendChild(head); m.appendChild(body);
+  $('overlay').classList.add('show'); document.body.style.overflow='hidden';
+}
+
+function openCriteria(){
+  const m=$('modal'); m.textContent='';
+  const x=h('button',{class:'m-x'},[txt('×')]); x.addEventListener('click',closeAll);
+  const model=h('p',{class:'preline'},[txt(
+'「有实操」（带真实店铺/数据/案例） ⭐⭐⭐ 最强质量信号\n'+
+'「有卖家背景」（真实经营过亚马逊） ⭐⭐⭐ 强信誉信号\n'+
+'粉丝量（按平台分档） ⭐ 弱可见度信号\n'+
+'「有卖课」（是否/方向/价位）—— 仅作透明标签，不参与评分')]);
+  const body=h('div',{class:'m-body'},[
+    h('div',{class:'m-head'},[h('div',{class:'m-title'},[txt('📋 收录标准（公开透明）')]),x]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('评估模型')]),model]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('分类原则')]),h('p',{},[txt('榜单严格区分个人博主与公司/机构/服务方号。后者（如工具公司、资讯媒体、IP服务方）不进个人榜，单列"机构号"栏。')])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('承诺')]),h('div',{class:'verdict'},[txt('🌿 纯公益 · 100% 人工核验 · 拒绝付费排名 · 接受博主下架与纠错申诉。')])])
+  ]);
+  m.appendChild(body);
+  $('overlay').classList.add('show'); document.body.style.overflow='hidden';
+}
+
+function openAbout(){
+  const m=$('modal'); m.textContent='';
+  const x=h('button',{class:'m-x'},[txt('×')]); x.addEventListener('click',closeAll);
+  const body=h('div',{class:'m-body'},[
+    h('div',{class:'m-head'},[h('div',{class:'m-title'},[txt('关于本榜')]),x]),
+    h('div',{class:'m-sec'},[h('p',{},[txt('这是一个为跨境电商卖家与服务商搭建的纯公益「亚马逊AI应用博主」发现榜单。我们人工核验散落在公众号、小红书、视频号、抖音、GitHub 的博主，按统一透明的标准聚合，帮你绕开卖课党，直达真正懂行的人。')])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('为什么做')]),h('p',{},[txt('亚马逊AI博主内容分散在4+平台、鱼龙混杂、卖课党多，卖家筛选成本高、怕被割韭菜。我们用透明收录标准把这个成本降到一次点击。')])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('信任声明')]),h('div',{class:'verdict'},[txt('本榜初期为纯公益项目，不接受任何形式的付费排名或推荐。所有收录均按公开标准人工评估。博主如认为信息有误或希望下架，可随时申诉。')])]),
+    h('div',{class:'m-sec'},[h('h4',{},[txt('局限性')]),h('p',{},[txt('小红书、视频号、公众号数据对外部搜索引擎封闭，粉丝量与部分字段需在 App 内核验——人工核验过的可信度，正是本榜区别于机器爬虫的护城河。')])])
+  ]);
+  m.appendChild(body);
+  $('overlay').classList.add('show'); document.body.style.overflow='hidden';
+}
+
+function appeal(){window.alert('申诉通道（原型占位）：正式版将接入表单 / 微信二维码。');}
+function closeAll(){$('overlay').classList.remove('show');document.body.style.overflow='';}
+
+$('f-plat').addEventListener('change',render);
+$('f-course').addEventListener('change',render);
+$('f-sort').addEventListener('change',render);
+$('btn-criteria').addEventListener('click',openCriteria);
+$('btn-about').addEventListener('click',openAbout);
+$('f-criteria').addEventListener('click',openCriteria);
+$('f-about').addEventListener('click',openAbout);
+$('f-appeal').addEventListener('click',appeal);
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeAll();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+
+renderCats();
+render();
+</script>
+</body>
+</html>
